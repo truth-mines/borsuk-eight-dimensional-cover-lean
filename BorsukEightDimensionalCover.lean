@@ -1,0 +1,15 @@
+module
+
+public import BorsukEightDimensionalCover.Jung
+public import BorsukEightDimensionalCover.Axis
+public import BorsukEightDimensionalCover.AxisAngle
+public import BorsukEightDimensionalCover.Parity
+public import BorsukEightDimensionalCover.SignCone
+public import BorsukEightDimensionalCover.SectorMembership
+public import BorsukEightDimensionalCover.Lower
+public import BorsukEightDimensionalCover.Layers
+public import BorsukEightDimensionalCover.Upper
+public import BorsukEightDimensionalCover.Lens
+public import BorsukEightDimensionalCover.Cover
+public import BorsukEightDimensionalCover.Partition
+public import BorsukEightDimensionalCover.DiameterReduction

@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "An 86-Part Borsuk Partition in Eight Dimensions"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving that every bounded subset of
+    Euclidean eight-space of positive diameter D is the disjoint union of 86 (possibly empty)
+    sets, each of squared diameter at most (599677/600000) D^2, and hence of diameter strictly
+    less than D. In particular b(8) <= 86 for the eight-dimensional Borsuk number, improving
+    Tolmachev's bound b(8) <= 89 (arXiv:2611.16775v1, November 2026) and Lassak's classical bound
+    b(8) <= 129 (1982). The hypotheses permit infinite and nonclosed sets, and the diameter bound
+    applies to each part itself. The proof formalizes a Jung enclosing ball of radius 2/3 for
+    unit-diameter sets, a Lassak lens B(0, 2/3) intersected with B((2/3) e_8, 1) cut at height
+    81/200, a lower-layer coloring by 14 signed weighted axes and 64 even sign vectors with angular
+    bound -61/1000 (an exact rational vertex certificate for Tolmachev's 78-region configuration
+    with m = 7), and an upper-layer coloring by 8 regular-simplex sectors with angular bound -7/9.
+    The accompanying manuscript is Hexagon deposit hexagon:2612.00805v1.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.MG
+    - math.CO
+  msc2020:
+    - 52C17
+    - 52A20
+    - 52A37
+sources:
+  - title: "An 86-Part Borsuk Cover in Eight Dimensions"
+    type: paper
+    location: "Hexagon deposit hexagon:2612.00805v1 (2026-12-08), https://hexagonmath.org/2612.00805v1"
+    authors:
+      - Toru Tanaka
+    relationship: formalizes
+    note: >-
+      Manuscript of the theorem formalized here, with the lens reduction, the two layer colorings,
+      the exact rational angular certificates, and two ancillary standard-library Python
+      verifiers. This repository formalizes its main theorem end to end in Lean.
+  - title: "Novel upper bounds for Borsuk numbers from contact points and spherical partitions"
+    type: paper
+    id: "arXiv:2611.16775"
+    location: "arXiv:2611.16775v1 (2026-11-12), Proposition 3.3, Proposition 5.2, and Section 5.3"
+    authors:
+      - Alexander Tolmachev
+    relationship: background
+    note: >-
+      Proved b(8) <= 89 by cutting a cap from Lassak's lens and partitioning the remainder into 88
+      pieces. The lower-layer configuration of 14 weighted signed axes (weight 59/25) and the 64
+      even sign vectors is the m = 7 case of his Proposition 5.2. This formalization cuts lower
+      (at 81/200), splits the cap into 8 simplex sectors, and proves the lower-layer angular bound
+      -61/1000 by its own finite rational certificate rather than by importing his tolerances.
+  - title: "An estimate concerning Borsuk partition problem"
+    type: paper
+    location: "Bulletin de l'Academie Polonaise des Sciences, Serie des Sciences Mathematiques 30 (1982), 449-451"
+    authors:
+      - Marek Lassak
+    relationship: background
+    note: >-
+      Introduced the lens enclosure used here and gave the classical general bound
+      b(n) <= 2^(n-1) + 1, which is 129 for n = 8.
+  - title: "JungsTheorem.lean in sneed-and-feed/lean-theorems-2"
+    type: other
+    location: "https://github.com/sneed-and-feed/lean-theorems-2/blob/4802ac1ed552f6e688375205e795681465133826/Formalization/JungsTheorem.lean"
+    relationship: adapts
+    note: >-
+      CC0 1.0 Lean formalization of Jung's enclosing-ball theorem. BorsukEightDimensionalCover/Jung.lean
+      is adapted from it, with the attribution kept in the module docstring.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of both headline theorems in Challenge.lean
+    (borsuk_partition and borsuk_partition_diam_lt) using only the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound), zero native_decide, and zero decide +kernel. Exact
+    values of b(8) and lower bounds on b(8) are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) discovery of the construction (cut height, simplex sectors, and the rational
+        vertex certificates), the manuscript, and the Lean 4.35.0 formalization over Mathlib in the
+        source monorepo (completed 2026-12-08; per-commit model identifiers were not logged in git
+        metadata; the Hexagon deposit discloses Anthropic Claude Opus 5.5 and OpenAI GPT 6.2-astra);
+        (2) two recorded Claude Opus 5.5 reviews, one of which wrote an independent checker without
+        reading the manuscript; and (3) an Antigravity agent session (Claude Opus 5.5) carrying out
+        the standalone Palomar Comparator packaging, the borsuk_partition_diam_lt corollary, and the
+        mechanical preflight on 2026-12-08.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that the two theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. The literature comparison and the
+    prior-art searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Challenge.lean states both theorems directly over Mathlib's EuclideanSpace R (Fin 8),
+    Bornology.IsBounded, and Metric.diam, with no project definitions. Three details deserve
+    disclosure: (1) Parts may be empty. A family of 86 pairwise disjoint sets with union A is a
+    partition of A into at most 86 nonempty sets, which is the meaning of b(8) <= 86. (2) The
+    diameter is Mathlib's Metric.diam, which is 0 for unbounded sets. The hypothesis
+    Bornology.IsBounded A rules this out for A, and every part is a subset of A, so it is bounded
+    too. (3) The hypothesis 0 < Metric.diam A excludes the empty set and singletons, for which the
+    Borsuk question is trivial.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated prior-art search, citation checks, and repository hygiene audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, and Palomar Comparator check on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Automated prior-art checks on 2026-12-03
+    across eight public venues (upstream PRs and issues, GitHub issues, GitHub repositories, GitHub
+    code, Palomar Registry, lefttosolve, arXiv, and OpenAlex), a frontier check on 2026-12-07
+    (arXiv, Zenodo, GitHub), and a live Palomar Registry search on 2026-12-08 found no earlier
+    bound below 89 for b(8). The only Borsuk entry in the registry on 2026-12-08 is Lassak's
+    nine-part cover in dimension four. Pullagurla (doi:10.5281/zenodo.24734223 and
+    doi:10.5281/zenodo.24877819) improves dimensions 6 and 11 to 24 but not dimension 8. Coverage
+    limits apply outside the searched venues.
+alignment:
+  namespace: BorsukEightDimensionalCover
+  statements:
+    - source: "Every bounded set of positive diameter D in R^8 is partitioned into at most 86 sets of squared diameter at most (599677/600000) D^2"
+      lean: "BorsukEightDimensionalCover.borsuk_partition"
+      module: Challenge
+      status: proved
+      note: >-
+        Main theorem of hexagon:2612.00805v1, stated for arbitrary bounded sets, including
+        infinite and nonclosed ones.
+    - source: "b(8) <= 86: each of the 86 parts has diameter strictly less than D"
+      lean: "BorsukEightDimensionalCover.borsuk_partition_diam_lt"
+      module: Challenge
+      status: proved
+      note: >-
+        Follows from borsuk_partition because 599677/600000 < 1 and D > 0.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator). Jung's theorem is adapted from CC0 work in sneed-and-feed/lean-theorems-2."
