@@ -11,9 +11,11 @@ project:
     b(8) <= 129 (1982). The hypotheses permit infinite and nonclosed sets, and the diameter bound
     applies to each part itself. The proof formalizes a Jung enclosing ball of radius 2/3 for
     unit-diameter sets, a Lassak lens B(0, 2/3) intersected with B((2/3) e_8, 1) cut at height
-    81/200, a lower-layer coloring by 14 signed weighted axes and 64 even sign vectors with angular
-    bound -61/1000 (an exact rational vertex certificate for Tolmachev's 78-region configuration
-    with m = 7), and an upper-layer coloring by 8 regular-simplex sectors with angular bound -7/9.
+    81/200, a lower-layer coloring by 14 signed weighted axes and 64 even sign vectors (Tolmachev's
+    78-region configuration with m = 7) with angular bound -61/1000 (proved by a squared-length
+    estimate, reflection, and Cauchy-Schwarz on the signed-axis cones, and by rational corner
+    checks establishing a bilinear inequality on the even-sign cones), and an upper-layer coloring
+    by 8 regular-simplex sectors with angular bound -7/9.
     The accompanying manuscript is Hexagon deposit hexagon:2612.00805v1.
   authors:
     - Toru Tanaka
@@ -45,13 +47,13 @@ sources:
     location: "arXiv:2611.16775v1 (2026-11-12), Proposition 3.3, Proposition 5.2, and Section 5.3"
     authors:
       - Alexander Tolmachev
-    relationship: background
+    relationship: adapts
     note: >-
       Proved b(8) <= 89 by cutting a cap from Lassak's lens and partitioning the remainder into 88
       pieces. The lower-layer configuration of 14 weighted signed axes (weight 59/25) and the 64
       even sign vectors is the m = 7 case of his Proposition 5.2. This formalization cuts lower
       (at 81/200), splits the cap into 8 simplex sectors, and proves the lower-layer angular bound
-      -61/1000 by its own finite rational certificate rather than by importing his tolerances.
+      -61/1000 by its own exact rational estimates rather than by importing his tolerances.
   - title: "An estimate concerning Borsuk partition problem"
     type: paper
     location: "Bulletin de l'Academie Polonaise des Sciences, Serie des Sciences Mathematiques 30 (1982), 449-451"
@@ -61,13 +63,13 @@ sources:
     note: >-
       Introduced the lens enclosure used here and gave the classical general bound
       b(n) <= 2^(n-1) + 1, which is 129 for n = 8.
-  - title: "JungsTheorem.lean in sneed-and-feed/lean-theorems-2"
-    type: other
-    location: "https://github.com/sneed-and-feed/lean-theorems-2/blob/4802ac1ed552f6e688375205e795681465133826/Formalization/JungsTheorem.lean"
+related_formalizations:
+  - id: "https://github.com/sneed-and-feed/lean-theorems-2/blob/4802ac1ed552f6e688375205e795681465133826/Formalization/JungsTheorem.lean"
     relationship: adapts
     note: >-
-      CC0 1.0 Lean formalization of Jung's enclosing-ball theorem. BorsukEightDimensionalCover/Jung.lean
-      is adapted from it, with the attribution kept in the module docstring.
+      JungsTheorem.lean in sneed-and-feed/lean-theorems-2 (CC0 1.0 Lean formalization of Jung's
+      enclosing-ball theorem). BorsukEightDimensionalCover/Jung.lean is adapted from it, with the
+      attribution kept in the module docstring.
 status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of both headline theorems in Challenge.lean
